@@ -199,16 +199,19 @@ async function shoot(browser, pg, key) {
   return result;
 }
 
-// Phone screens two side by side, so a long page reads like a spread. file:// images are blocked inside
+// Phone screens two side by side, so a long page reads like a spread. Each screen is shown at its CSS width
+// (360 px, 1x): image tokens follow pixel size, so a 1x pair costs about a quarter of the 2x one and normal text
+// stays readable. The 2x chunks stay on disk for a closer look at small text. file:// images are blocked inside
 // setContent, so the chunks go in as data URIs.
 async function pairs(browser, slug, files) {
-  const ctx = await browser.newContext({ viewport: { width: 1456, height: 1576 }, deviceScaleFactor: 1 });
+  const pw = VPS.m.width;
+  const ctx = await browser.newContext({ viewport: { width: pw * 2 + 32, height: VPS.m.height + 16 }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   const out = [];
   for (let i = 0; i < files.length; i += 2) {
     const imgs = files
       .slice(i, i + 2)
-      .map((f) => `<img src="data:image/png;base64,${fs.readFileSync(path.join(OUT, f)).toString("base64")}" style="width:720px;height:auto;display:block;box-shadow:0 0 0 1px #777">`)
+      .map((f) => `<img src="data:image/png;base64,${fs.readFileSync(path.join(OUT, f)).toString("base64")}" style="width:${pw}px;height:auto;display:block;box-shadow:0 0 0 1px #777">`)
       .join("");
     await p.setContent(`<html><body style="margin:0;background:#cfd3dc;display:flex;gap:16px;padding:8px;align-items:flex-start">${imgs}</body></html>`);
     await wait(200);

@@ -21,7 +21,8 @@
 //   copy    cliché phrases (Korean + English, keep in sync with phrases.md), em dashes in running text
 //   a11y    contrast, text under 13px, touch targets under 44px (phone), visible keyboard focus (PC)
 //
-// Writes <outDir>/report.json and screenshots pc.png · phone.png (first screen), pc-full.jpg · phone-full.jpg.
+// Writes <outDir>/report.json and screenshots pc.png, phone.png (first screen, device scale, for the pixel axes),
+// phone-view.png (phone first screen at 1x, for reading), pc-full.jpg and phone-full.jpg (whole page at 1x).
 // Exit 0 clean · 1 when fire ≥ 3 or a high finding outside a11y · 2 when the page could not be measured.
 import fs from "node:fs";
 import path from "node:path";
@@ -670,6 +671,9 @@ async function measureWidth(browser, url, w, outDir) {
     await settle(page);
 
     const shot = await page.screenshot({ path: path.join(outDir, `${w.key}.png`) });
+    // The pixel axes are measured on the device-scale shot above. Claude looks at a 1x copy: image tokens follow
+    // pixel size, so a 2x phone shot costs about four times as much for the same text.
+    if (w.deviceScaleFactor > 1) await page.screenshot({ path: path.join(outDir, `${w.key}-view.png`), scale: "css" });
     const pix = await browser.newPage();
     await pix.setContent("<!doctype html><title>pixels</title>");
     res.axes = await pix.evaluate(pixelAxes, `data:image/png;base64,${shot.toString("base64")}`);
@@ -682,7 +686,7 @@ async function measureWidth(browser, url, w, outDir) {
 
     const fullH = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.screenshot({
-      path: path.join(outDir, `${w.key}-full.jpg`), type: "jpeg", quality: 70, fullPage: true,
+      path: path.join(outDir, `${w.key}-full.jpg`), type: "jpeg", quality: 70, fullPage: true, scale: "css",
       ...(fullH > FULL_MAX ? { clip: { x: 0, y: 0, width: w.viewport.width, height: FULL_MAX } } : {}),
     });
 
@@ -779,6 +783,6 @@ else {
   const fonts = (widths.pc.fonts || widths.phone.fonts || []).slice(0, 4).map((f) => `${f.name} ${Math.round(f.share * 100)}%`).join(" · ");
   if (fonts) console.log(`\n글꼴(PC, 글자 수 비율): ${fonts}`);
   console.log(`\n요약: fire ${fire}/5 · 중요 ${verdict.high} · 보통 ${verdict.mid} (접근성 따로: 중요 ${verdict.a11yHigh} · 보통 ${verdict.a11yMid})`);
-  console.log(`→ ${outDir}/report.json · pc.png · phone.png · pc-full.jpg · phone-full.jpg\n`);
+  console.log(`→ ${outDir}/report.json, pc.png, phone-view.png(폰 1배), pc-full.jpg, phone-full.jpg\n`);
 }
 process.exit(failed.length === WIDTHS.length ? 2 : fire >= 3 || verdict.high ? 1 : 0);

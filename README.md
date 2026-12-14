@@ -23,7 +23,7 @@
 | [`vibe-app-checkup`](skills/vibe-app-checkup) | AI 코딩 도구로 만든 앱의 키 노출 · 열린 DB 규칙 · 결제 검증을 훑어 위험 보고서와 등급을 낸다 |
 | [`anti-slop`](skills/anti-slop) | 화면의 'AI 티'를 재고, 겹친 효과와 상투 문구를 "대신 이렇게"로 고친다 |
 | [`page-shots`](skills/page-shots) | 모든 페이지를 PC · 폰 폭으로 찍고, 가로로 밀리는 페이지 · 404 · 깨진 그림을 잡는다 |
-| [`ko-copy-lint`](skills/ko-copy-lint) | 한국어 문구의 과장(최고 · 100% · 보장) · 상투어 · 금지어를 찾아 고칠 문장을 제안한다 |
+| [`ko-copy-lint`](skills/ko-copy-lint) | 한국어 화면 문구를 자리별 문체 규칙으로 쓰고, 과장, 상투어, 지어낸 조어, 본문 속 괄호, 가운뎃점으로 이은 절, 금지어를 찾아 고칠 문장을 제안한다 |
 | [`ai-before-after`](skills/ai-before-after) | 프롬프트 · 모델을 바꾸기 전과 후를 같은 표본으로 돌려 표로 견준다 |
 | [`secret-guard`](skills/secret-guard) | 입력창에 붙여 넣는 키 · 비밀번호를 보내기 전에 막고, 이미 쌓인 입력 기록 · 세션 기록의 비밀값을 가린다 |
 

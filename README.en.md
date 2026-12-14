@@ -25,7 +25,7 @@ When you work with Claude Code, you end up explaining the same things every sess
 | [`vibe-app-checkup`](skills/vibe-app-checkup) | Sweeps an app built with AI coding tools for exposed keys, open database rules and payment checks, and writes a risk report with a grade |
 | [`anti-slop`](skills/anti-slop) | Measures the "AI look" of a screen and rewrites stacked effects and stock phrases as "do this instead" |
 | [`page-shots`](skills/page-shots) | Shoots every page at desktop and phone width, and catches pages that scroll sideways, 404s and broken images |
-| [`ko-copy-lint`](skills/ko-copy-lint) | Finds exaggeration (최고 · 100% · 보장), clichés and banned words in Korean copy and suggests sentences to use instead |
+| [`ko-copy-lint`](skills/ko-copy-lint) | Rules for writing Korean UI copy by placement, plus a linter for exaggeration, clichés, coined native-Korean terms, defensive asides, clause-joining middots and banned words |
 | [`ai-before-after`](skills/ai-before-after) | Runs the same samples before and after a prompt or model change and compares them in a table |
 | [`secret-guard`](skills/secret-guard) | Blocks API keys and passwords pasted into the prompt before they are sent, and masks secrets already left in your prompt history and session logs |
 
